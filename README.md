@@ -28,6 +28,10 @@ Une variante n'est retenue que si les deux joueurs la cochent.
 
 Partie en ligne différée ou en direct, sauvegarde et reprise, export et import, revanche sans reconnexion (la grille est tirée à tour de rôle), replay de fin de partie, statistiques locales, thème Auto, Clair ou Foncé, aide, notification.
 
+**Navigation** : barre en bas (Accueil, Jouer, Statistiques, Réglages). Le thème, les notifications, l'aide et l'import ou export d'une sauvegarde sont dans Réglages. L'export de la partie en cours reste sous le plateau.
+
+**Mode debug** : cinq touchers rapides sur le titre « Codenames Duo » affichent ou masquent les tests dans Réglages.
+
 ## Menu des jeux
 
 Quand le site menu est publié à la racine de la même adresse, un bouton « Jeux » apparaît en haut de page.
@@ -57,7 +61,7 @@ L'adresse de la base d'Orapa Mine est déjà renseignée dans `index.html`, avec
 3. Onglet « Règles » : remplacer tout par le contenu de `firebase-rules.json`, puis « Publier ».
 4. Onglet « Données » : copier l'adresse affichée en haut, du type `https://NOM-default-rtdb.europe-west1.firebasedatabase.app`.
 5. Dans `index.html`, chercher `const FB_URL=` et coller l'adresse entre les apostrophes. Redéposer le fichier.
-6. Sur le site, toucher « Tester la boîte aux lettres ».
+6. Sur le site, toucher cinq fois le titre, puis dans Réglages « Mode debug », « Tester la boîte aux lettres ».
 
 Aucune clé d'API ni application web à enregistrer. Les intitulés de la console peuvent différer un peu.
 
@@ -87,6 +91,7 @@ Les sauvegardes sont liées à l'adresse du site.
 
 Tout est dans `index.html` : le moteur de règles (entre `LOGIC START` et `LOGIC END`, sans accès à la page), puis l'interface et le réseau.
 
-Tests : `node tests/engine.test.js` et `node tests/e2e.test.js` (le second nécessite Playwright et lance son faux serveur Firebase).
+Tests : `node tests/engine.test.js` et `node tests/e2e.test.js
+node tests/pages.test.js` (le second nécessite Playwright et lance son faux serveur Firebase).
 
 Les sauvegardes portent la version `save-1`. Ne la changer que si leur format change.

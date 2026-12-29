@@ -1,6 +1,6 @@
 // Hors ligne : réseau d'abord, cache en secours.
 const PREFIX = 'indices2-';
-const CACHE = PREFIX + 'shell-1';
+const CACHE = PREFIX + 'shell-2';
 const SHELL = ['./', 'index.html', 'mots.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
