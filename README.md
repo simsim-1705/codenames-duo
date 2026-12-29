@@ -80,7 +80,7 @@ Les sauvegardes sont liées à l'adresse du site.
 - Le fichier d'export contient les deux clés.
 - Importer une sauvegarde plus ancienne que la partie en ligne en cours peut la bloquer. N'importez que la plus récente, et sur un seul appareil.
 - Une partie en ligne est supprimée quand les deux joueurs le demandent, ou après 7 jours sans activité, mais seulement quand l'un des deux ouvre le jeu.
-- Notification : seulement application ouverte en arrière-plan. Le système peut la suspendre ; l'iPhone ne vibre pas depuis le web.
+- Notification : le système peut la retarder ou la masquer (économie de batterie, mode concentration).
 - La connexion directe dépend du réseau ; le code court dépend aussi du serveur public PeerJS. L'échange manuel contourne ce serveur, pas un réseau qui bloque la connexion directe.
 
 ## Liste de mots
@@ -95,3 +95,7 @@ Tests : `node tests/engine.test.js` et `node tests/e2e.test.js
 node tests/pages.test.js` (le second nécessite Playwright et lance son faux serveur Firebase).
 
 Les sauvegardes portent la version `save-1`. Ne la changer que si leur format change.
+
+## Notifications
+
+Cloche dans la partie en ligne, ou Réglages : « Me prévenir quand c'est à moi ». À activer sur chaque téléphone. Elles fonctionnent application fermée et passent par le serveur d'envoi d'Orapa Mine (aucun coup ni code n'y transite). Sur iPhone, le jeu doit être ouvert depuis l'icône de l'écran d'accueil. En partie en direct, la notification n'arrive que si le jeu est ouvert en arrière-plan.
