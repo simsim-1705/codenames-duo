@@ -17,6 +17,11 @@
             ".validate": "$q.matches(/^[0-9]{6}$/) && newData.isString() && newData.val().length < 20000"
           }
         },
+        "third": {
+          "$q": {
+            ".validate": "$q.matches(/^[0-9]{6}$/) && newData.isString() && newData.val().length < 20000"
+          }
+        },
         "$other": {
           ".validate": false
         }
