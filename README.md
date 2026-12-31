@@ -85,7 +85,7 @@ Les sauvegardes sont liées à l'adresse du site.
 - **Les deux clés sont présentes sur les deux appareils**, ce qui permet de répondre quand l'autre est absent. L'écran n'affiche que la vôtre, mais un joueur curieux peut lire l'autre dans les données du navigateur ou dans son export. Le jeu repose sur la confiance.
 - Le fichier d'export contient les deux clés.
 - Importer une sauvegarde plus ancienne que la partie en ligne en cours peut la bloquer. N'importez que la plus récente, et sur un seul appareil.
-- Une partie en ligne est supprimée quand les deux joueurs le demandent, ou après 7 jours sans activité, mais seulement quand l'un des deux ouvre le jeu.
+- Une partie en ligne est supprimée quand les deux joueurs le demandent, ou après 30 jours sans activité, mais seulement quand l'un des deux ouvre le jeu.
 - Notification : le système peut la retarder ou la masquer (économie de batterie, mode concentration).
 - La connexion directe dépend du réseau ; le code court dépend aussi du serveur public PeerJS. L'échange manuel contourne ce serveur, pas un réseau qui bloque la connexion directe.
 
@@ -125,3 +125,16 @@ On peut activer les notifications depuis le menu, et inviter un joueur déjà re
 
 ## Messages
 Dans une partie en ligne avec code, le bouton bulle ouvre la conversation (300 caractères par message, 100 gardés). Elle est chiffrée comme les coups et disparaît avec la partie. Les deux joueurs doivent avoir la version à jour. La notification « X vous a écrit » demande les notifications activées et le script du serveur d'envoi à jour (fichier worker.js du dépôt orapa-push).
+
+## Suivi des parties en ligne
+- Une partie sans activité est gardée 30 jours, puis supprimée. Les deux joueurs doivent avoir la version à jour : une ancienne version supprime au bout de 7 jours.
+- La notification dit qui a joué et à quel jeu, et la toucher ouvre la bonne partie. Elle demande le script du serveur d'envoi à jour (worker.js du dépôt orapa-push) et une partie ouverte une fois par chacun, notifications activées. Sinon elle reste générique.
+- Après 12 h sans coup de l'autre, un bouton « Relancer » apparaît dans la partie, une fois par jour, si l'autre a activé ses notifications.
+- Un bandeau « Nouvelle version disponible » propose de recharger quand le site a changé. Le numéro est dans la balise « build » de index.html, calculé par common/stamp.py.
+- L'icône de l'application porte une pastille avec le nombre de parties à jouer, si le téléphone le permet.
+
+## Sons, tutoriel, dernier coup
+- Sons synthétisés sur place, à couper dans Réglages. Le mode silencieux de l'iPhone les coupe aussi.
+- Tutoriel en six étapes, proposé à la première ouverture et rejouable depuis Réglages.
+- Le dernier coup de l'autre joueur se rejoue une fois à l'ouverture, puis avec le bouton ↻.
+- Les statistiques comptent les résultats par adversaire ; le menu en fait la somme dans « Bilan ».
